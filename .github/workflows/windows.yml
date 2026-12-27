@@ -1,0 +1,17 @@
+name: Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    paths: ['vision-windows.zip', '.github/workflows/windows.yml']
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: Expand-Archive vision-windows.zip -DestinationPath win -Force
+      - run: pip install pyinstaller requests pyautogui pyperclip pillow edge-tts SpeechRecognition sounddevice
+      - run: pyinstaller --onefile --noconsole --name Vision --collect-data speech_recognition --collect-all sounddevice win/vision.py
+      - uses: actions/upload-artifact@v4
+        with: {name: Vision-EXE, path: dist/Vision.exe}
