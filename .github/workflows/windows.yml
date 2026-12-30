@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: Expand-Archive vision-windows.zip -DestinationPath win -Force
-      - run: pip install pyinstaller requests pyautogui pyperclip pillow edge-tts SpeechRecognition sounddevice
-      - run: pyinstaller --onefile --noconsole --name Vision --collect-data speech_recognition --collect-all sounddevice win/vision.py
+      - run: pip install pyinstaller requests pyautogui pyperclip pillow edge-tts SpeechRecognition sounddevice mediapipe==0.10.14
+      - run: pyinstaller --onefile --noconsole --name Vision --collect-data speech_recognition --collect-all sounddevice --collect-all mediapipe win/vision.py
       - uses: actions/upload-artifact@v4
         with: {name: Vision-EXE, path: dist/Vision.exe}
